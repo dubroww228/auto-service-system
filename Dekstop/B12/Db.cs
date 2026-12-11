@@ -252,11 +252,12 @@ public static class Db
             using (var conn = new MySqlConnection(ConnectionString))
             {
                 conn.Open();
+                string serverVersion = conn.ServerVersion;
                 string query = "SELECT COUNT(*) FROM Users";
                 using (var cmd = new MySqlCommand(query, conn))
                 {
                     int count = Convert.ToInt32(cmd.ExecuteScalar());
-                    return "Подключение к MySQL успешно!\nПользователей в базе: " + count;
+                    return "Подключение к MySQL успешно!\nВерсия сервера: " + serverVersion + "\nПользователей в базе: " + count;
                 }
             }
         }
