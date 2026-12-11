@@ -91,9 +91,19 @@ public partial class LoginForm : Form
             return;
         }
 
-        MessageBox.Show(Db.Register(login, txtPassword.Text)
-            ? "Пользователь зарегистрирован! Теперь вы можете войти."
-            : "Ошибка: такой логин уже занят.");
+        if (Db.Register(login, txtPassword.Text))
+        {
+            MessageBox.Show("Пользователь зарегистрирован! Теперь вы можете войти.",
+                "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            txtLogin.Clear();
+            txtPassword.Clear();
+            txtLogin.Focus();
+        }
+        else
+        {
+            MessageBox.Show("Ошибка: такой логин уже занят.",
+                "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
     }
 
     // ПРОВЕРКА БАЗЫ ДАННЫХ
