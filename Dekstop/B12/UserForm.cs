@@ -43,7 +43,11 @@ public class UserForm : Form
     private void BtnAddTask_Click(object sender, EventArgs e)
     {
         string task = txtTask.Text.Trim();
-        if (string.IsNullOrEmpty(task)) return;
+        if (string.IsNullOrEmpty(task))
+        {
+            MessageBox.Show("Введите текст задачи.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
 
         Db.AddTask(currentLogin, task);
         txtTask.Clear();
