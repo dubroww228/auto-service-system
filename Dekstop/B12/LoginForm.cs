@@ -46,6 +46,13 @@ public partial class LoginForm : Form
     // ЛОГИКА ВХОДА (С проверкой ролей)
     private void BtnLogin_Click(object sender, EventArgs e)
     {
+        if (string.IsNullOrWhiteSpace(txtLogin.Text) || string.IsNullOrWhiteSpace(txtPassword.Text))
+        {
+            MessageBox.Show("Введите логин и пароль.", "Ошибка",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
         string role = Db.Login(txtLogin.Text, txtPassword.Text);
 
         if (role != null)
