@@ -50,35 +50,31 @@ public partial class LoginForm : Form
 
         if (role != null)
         {
-            if (role == "Супер Админ")
-            {
-                SuperAdminForm adminForm = new SuperAdminForm(txtLogin.Text.Trim());
-                adminForm.Show();
-                this.Hide();
-            }
-            else if (role == "Админ")
-            {
-                AdminForm admForm = new AdminForm(txtLogin.Text.Trim());
-                admForm.Show();
-                this.Hide();
-            }
-            else if (role == "Пользователь")
-            {
-                UserForm userForm = new UserForm(txtLogin.Text.Trim());
-                userForm.Show();
-                this.Hide();
-            }
-            else
-            {
-                MessageBox.Show("Вы успешно вошли!\n\nВаша роль: " + role, "Добро пожаловать",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+            OpenFormForRole(role, txtLogin.Text.Trim());
         }
         else
         {
             MessageBox.Show("Неверный логин или пароль", "Ошибка",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+    }
+
+    // Открывает нужную форму в зависимости от роли
+    private void OpenFormForRole(string role, string login)
+    {
+        if (role == "Супер Админ")
+        {
+            new SuperAdminForm(login).Show();
+        }
+        else if (role == "Админ")
+        {
+            new AdminForm(login).Show();
+        }
+        else
+        {
+            new UserForm(login).Show();
+        }
+        this.Hide();
     }
 
     // ЛОГИКА РЕГИСТРАЦИИ
