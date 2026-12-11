@@ -41,6 +41,9 @@ public partial class LoginForm : Form
         btnRegister.Click += BtnRegister_Click;
         btnCheckDb.Click += BtnCheckDb_Click;
         btnResetDb.Click += BtnResetDb_Click;
+
+        // Вход по клавише Enter
+        AcceptButton = btnLogin;
     }
 
     // ЛОГИКА ВХОДА (С проверкой ролей)
