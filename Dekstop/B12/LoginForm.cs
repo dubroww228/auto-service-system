@@ -41,6 +41,10 @@ public partial class LoginForm : Form
         btnRegister.Click += BtnRegister_Click;
         btnCheckDb.Click += BtnCheckDb_Click;
         btnResetDb.Click += BtnResetDb_Click;
+
+        // Вход по клавише Enter
+        txtLogin.KeyDown += LoginKeyDown;
+        txtPassword.KeyDown += LoginKeyDown;
     }
 
     // ЛОГИКА ВХОДА (С проверкой ролей)
@@ -78,6 +82,15 @@ public partial class LoginForm : Form
         {
             MessageBox.Show("Неверный логин или пароль", "Ошибка",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    // ЛОГИКА РЕГИСТРАЦИИ
+    private void LoginKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.Enter)
+        {
+            btnLogin.PerformClick();
         }
     }
 
